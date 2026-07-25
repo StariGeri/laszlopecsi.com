@@ -14,7 +14,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     const sanitizedSubject = sanitizeHtml(subject);
     const sanitizedMessage = sanitizeHtml(message);
 
-    const courier = new CourierClient({ authorizationToken: process.env.NEXT_PUBLIC_COURIER_API_KEY });
+    const courier = new CourierClient({ authorizationToken: process.env.COURIER_API_KEY });
 
     try {
       const { requestId } = await courier.send({
